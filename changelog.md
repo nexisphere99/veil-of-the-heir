@@ -3,84 +3,67 @@
 ---
 
 ## v0.0.20 — Monster Hunting: Thornback Wyrm + Forest Camp
-**Branch:** `v0.0.19` → continuing on `v0.0.19` branch
 
-### How to Access v0.0.20 Content
-After completing the suitor date evaluation (v0.0.19), `$currentArc["main_arc"]` advances to **21**. Visit the **Council Chamber** on the Castle Sovereign Wing map to trigger the wyrm summons scene. The full hunt sequence plays through to completion and returns Caelan to their chamber. The Wyrm's Hollow region also becomes clickable on the **North Forest map** (map region 8) once arc 21 is active.
-
----
-
-### New Files
-- `component/v0.0.20/thornback_wyrm.twee` — 11 passages covering the council summons through the kill and aftermath
-- `component/v0.0.20/forest_camp.twee` — 7 passages covering the campfire wound-tending, Torin's intimacy, the sleepless night, the return march, Thalara's reward, Copperwright commission, and Torin's post-hunt silence
-- `component/north_forest/thornback_wyrm_info.twee` — Monster lore page (bestiary entry, accessible from the north forest map)
-
-### Modified Files
-- `component/story-init.twee` — Added `$thornback_wyrm_defeated`, `$torin_campfire_intimacy`, `$north_forest_cleared` variables
-- `component/maps/castle_front.twee` — Added arc 21 block to `council_chamber` passage (shows wyrm summons interactive clickable)
-- `component/north_forest/north_forest.twee` — `map_8` now shows Wyrm's Hollow interactive region when arc ≥ 21
-- `component/man_corridor/torin_random.twee` — Extended random range; added campfire intimacy note; added wyrm hunt entries i=22 and i=23
-- `component/guides/aldric_random.twee` — Extended random range; added post-wyrm recognition entry i=20
+### How to Access
+Complete the suitor date evaluation from v0.0.19, then visit the Council Chamber. The wyrm summons scene triggers automatically and the full hunt plays through to completion.
 
 ---
 
-### Story Content
+### What's New
 
-**18 new passages** (~13,500 words, first-person POV as Caelan):
+**The Hunt Arc**
 
-- **The Summons** — Queen Alinora calls an emergency council. Three merchant caravans lost. Thalara identifies the Thornback Wyrm. Aldric assembles a small team: Caelan, Torin, two forest scouts.
-- **Preparation** — Armory scene. Caelan picks up the rapier over the longsword. Aldric drills the under-strike approach. Transformation body-awareness throughout.
-- **The March** — Dawn departure, forest entry, heightened olfactory sense alerting Caelan to the Wyrm's territorial boundary before the others notice.
-- **Wyrm's Hollow** — Discovery of the churned depression. Scarred trees with embedded thorns. Camp established on the granite shelf.
-- **Night Before the Hunt** — Campfire. Torin's quiet "I am afraid of what I cannot prevent." Stars overhead. Fitful sleep.
-- **The Wyrm Surfaces** — The creature erupts from the soil. First engagement. Tail sweep. Caelan's hip-drop dodge (the transformation making the move possible).
-- **Blood and Broken Steel** — Brennan's arrows shatter on the thorns. Sable caught in the coils. Torin's greatsword damaged against the thorn-scales.
-- **Caelan's Gambit** — The lateral run, the slide, the first belly strike. Black burning blood on the hand.
-- **The Kill** — Torin pins the head. Caelan slides under a second time and finds the heart. The death-spasm thorn hits Caelan's arm.
-- **Aftermath** — Thorn extraction. Scouts sent home. Torin's hands not quite still.
-- **Forest Camp** — Breastplate removed with Torin's silent help. Wound cleaned.
-- **The Bandage** — Torin tends the wound. His fingers pause on changed skin. "I remember when thy arm was thick as mine."
-- **Sleepless** — Caelan loosens the chest wrapping in the dark. Looks across the embers. Torin is already looking. Both look away.
-- **Return** — Six-hour silent march. Aldric's nod in the courtyard. "The queen survived."
-- **Thalara's Reward** — *Sanguis draconae* compound from the wyrm thorns. Can ease tissue integration — the changed body feeling more like home.
-- **The Commission** — Brannic and Eolla Copperwright will forge the Wyrm Thorn Dagger from the harvested thorn.
-- **Reward Summary** — Stat changes displayed. Torin's silence conditional shown if campfire intimacy occurred.
-- **What Was Not Said** — Torin's report. The corridor encounter. "Some things do not belong in reports." His footsteps receding.
+- Queen Alinora calls an emergency council after three merchant caravans go missing and a garrison patrol is nearly wiped out. A Thornback Wyrm — a massive armored burrowing serpent — has claimed the North Forest trade routes.
+- Thalara briefs the team on the creature: covered in living, regenerating thorns, hunts by detecting vibration through the soil, blind but heat-sensitive. The only vulnerable point is the unarmored belly. The only way to reach it is to slide underneath while the thing is trying to kill you.
+- Aldric assembles a small team — Caelan, Torin, and two forest scouts — and drills Caelan on the under-strike approach in the armory. The rapier fits the new hands in a way the longsword no longer does.
+- The march into the North Forest. Caelan's heightened sense of smell detects the Wyrm's territorial scent before anyone else — a consequence of the transformation that serves as an unexpected early warning system.
+- Discovery of Wyrm's Hollow: a churned bowl of earth where the Wyrm nests beneath the soil. Scarred trees. Embedded thorns still warm hours after separation.
+- Camp is made on a granite shelf above the hollow. The night before the hunt: Torin honing his sword by firelight, the exchange about fear, the forest going quiet when something large shifts beneath the soil.
+- The hunt itself. The Wyrm surfaces. The first tail sweep that Caelan dodges with a body that moves differently than it used to — lower, faster, the hip-led stance that Aldric has been drilling for weeks proving its worth in the moment it matters.
+- One of the scouts is caught in the coils. The conventional approach fails — arrows shatter on the thorns, Torin's greatsword gets locked in the thorn-scales. Caelan runs lateral, uses Torin's skull strike as a distraction, slides flat on her back beneath twenty feet of living armor, and drives the rapier into the creature's belly.
+- The kill. Torin pins the head. Caelan slides under a second time and finds the heart. The Wyrm's death-spasm fires every thorn outward at once — one lands in Caelan's arm.
+- Thorn extraction in the field. Scouts sent home. Torin standing over it all with hands that are not quite still.
 
----
+**The Campfire Arc**
 
-### Variables Changed
-| Variable | Change |
-|---|---|
-| `$thornback_wyrm_defeated` | `false` → `true` on wyrm kill |
-| `$torin_campfire_intimacy` | `false` → `true` on forest_camp_2 |
-| `$user_stats.combat_ability` | `+1` on wyrm kill |
-| `$north_forest_cleared` | `+1` on wyrm kill |
-| `$currentArc["main_arc"]` | `21` → `22` on completion |
-| `$currentObjectives` | Updated through the arc |
+- Torin removes Caelan's breastplate in silence — without being asked, without making it a moment, just doing what needs doing.
+- He tends the wound. His hands are careful in a way that contradicts everything about his size and profession. At some point his fingers pause on changed skin — skin that is smoother than it was, shaped differently than it was. He holds one beat longer than cleaning a wound requires.
+- "I remember when thy arm was thick as mine." The words fall between them like stones into deep water.
+- The sleepless night. Caelan loosens the chest wrapping in the dark to breathe. Looks across the dying embers. Torin is already looking. Both look away. Neither speaks.
+- The six-hour silent march back to the castle says more than most conversations.
 
-### New Items
-- **Wyrm Thorn Dagger** — Forged from the largest harvested thorn. Forward-weighted thrusting weapon, custom grip, venom coating (numbing on contact with blood). Crafted by Brannic & Eolla Copperwright. *(Commissioned; delivery within the week.)*
+**The Return**
 
-### Monster Lore Added
-- **Thornback Wyrm** — Bestiary entry at `thornback_wyrm_info`. Classification, description, behavior, weakness, strategy, alchemical value. Status badge shows Defeated/Active based on `$thornback_wyrm_defeated`.
+- Aldric is waiting in the courtyard. One nod. "Thou didst fight beneath the beast. The prince would have fought above it. The queen survived."
+- Thalara identifies a compound in the wyrm thorns that may ease the transformation — changed tissue accepting the new shape rather than fighting it, the body becoming less like an exile and more like a home.
+- The Copperwrights commission a dagger forged from the largest harvested thorn. Organic curve retained, edge sharper than folded steel, trace amounts of the Wyrm's venom surviving the forge — enough to numb and slow on contact.
+- Torin files his patrol report in flat, factual sentences. He does not mention the campfire. He does not mention the bandage. In the corridor afterward: "Some things do not belong in reports." He steps past close enough that his arm brushes the wounded one, then keeps walking, each footstep placed with the deliberation of a man who knows that if he stops, he might turn around.
 
-### NPC Unlocks (post-hunt)
-- **Torin** — New random entries i=22 and i=23. Campfire intimacy note shown at top of interaction when `$torin_campfire_intimacy` is true. Silence passage preserved as the primary post-wyrm interaction.
-- **Aldric** — New random entry i=20. "What thou art becoming killed it. That is a different kind of power learning its name."
-- **Thalara** — Dialogue about *sanguis draconae* available through the wyrm_reward_1 passage.
+**New Monster Lore**
+
+- Thornback Wyrm bestiary entry added: classification, hunting behavior, weakness, recommended strategy, alchemical properties. Status updates to show Defeated once the hunt is complete.
+
+**NPC Updates**
+
+- Torin gains a subtle intimacy note visible at the top of interactions once the campfire scene has occurred. Two new conversation entries touch on the hunt — his discomfort at not being able to reach Caelan under the creature, and his understated version of a compliment.
+- Aldric gains a new conversation entry in which he names what happened: the body that emerged from the transformation killed the Wyrm in a way the original body could not have. A different kind of power learning its name.
 
 ---
 
-## v0.0.19 — Suitor Date Arc
-*(Previous version — see files/19/ for design docs)*
+## v0.0.19 — The Suitor Dates
+
+- First formal dates with Sir Aldren Thornwild and Lady Vaela Rhyss.
+- Serelyne evaluates both encounters. Aldren: warm, sincere, patient, assumes fragility. Vaela: fierce, honest, assumes strength. The player chooses which touch lingered.
 
 ---
 
 ## v0.0.18 — Warrior Queen Days 4–6 + Veletia Sessions 6–7
-*(Previous version — see files/18/ for design docs)*
+
+- Advanced rapier training with Aldric continuing through days four, five, and six.
+- Veletia's fitting sessions six and seven — the corset, the transitional wardrobe, learning to move in a body that is becoming something new.
 
 ---
 
 ## v0.0.17 and earlier
-*(See git history and files/ subdirectories for previous version content)*
+
+See git history for previous version content.
