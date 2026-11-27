@@ -26,7 +26,7 @@ Torin returned from the fire carrying clean cloth and the flask of healing salve
 
 <<speech "torin">>Thy arm.<</speech>>
 
-Two words. Classic Torin. I could write the man's biography and it would be the shortest book in the castle library.
+Two words. Classic Torin. He rationed words the way a siege garrison rationed grain - never more than survival required.
 
 I extended the wounded arm. He knelt. His hands took my arm with a gentleness that contradicted everything about his size, his profession, his years of violence. He began cleaning the wound - fresh salve applied with his fingertips, the cloth wiping away dried blood and forest dirt with slow, careful strokes.
 
@@ -112,7 +112,7 @@ He studied me. The wounded arm. The rapier at my hip, still carrying the dark st
 
 He nodded.
 
-One nod. The kind that traveled from the chin approximately half an inch downward and returned. The kind that most people would not register as communication. The kind that, from Sir Aldric Vornhelm, Commander of the Royal Guard, was worth more than a chestful of medals.
+One nod. The kind that traveled from the chin approximately half an inch downward and returned. The kind that most people would not register as communication. The kind that, from Sir Aldric Vornhelm, Commander of the Royal Guard, was the closest thing to praise he possessed.
 
 <<speech "aldric">>Thou didst fight beneath the beast. The prince would have fought above it.<</speech>>
 
@@ -151,7 +151,9 @@ She nodded. Her eyes shifted to amber.
 
 <<speech "thalara">>The Wyrm has given thee a weapon and a salve. That is rare - to receive both from the creature that tried to kill thee. Perhaps that is a lesson worth noting.<</speech>>
 
-She also mentioned that Brannic and Eolla had been informed of the thorn - that they wished to discuss a commission.
+Before she left, she paused at the door.
+
+<<speech "thalara">>Brannic and Eolla have sent word. They wish to examine what remains of the thorn before I begin processing. I told them they had until this afternoon.<</speech>>
 
 [[See the Copperwrights|wyrm_reward_2]]
 
