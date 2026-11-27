@@ -123,3 +123,8 @@
 
 
 <<set $warrior_queen_arc_step = 0>>
+
+/* v0.0.20 - Thornback Wyrm Hunt */
+<<set $thornback_wyrm_defeated to false>>
+<<set $torin_campfire_intimacy to false>>
+<<set $north_forest_cleared to 0>>

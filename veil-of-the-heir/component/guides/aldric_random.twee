@@ -3,7 +3,8 @@
 
 :: interact_with_aldric
 <<nobr>>
-<<set _i to random(0, 19)>>
+<<set _i to random(0, 19 + ($thornback_wyrm_defeated ? 1 : 0))>>
+/* v0.0.20: i=20 is the post-wyrm recognition entry */
 <<if _i == 0>>
     <<speech "aldric">>
 You’re late. In a real fight, that’s the difference between standing and bleeding out in the mud.
@@ -304,6 +305,19 @@ Did you just compliment me?
 
 <<speech "aldric">>
 Don’t get used to it. I expect twice the effort tomorrow.
+<</speech>>
+<br>
+<<elseif _i == 20>>
+<<speech "aldric">>
+Thou didst fight beneath the beast. I taught thee to plant thy feet. Thou chose the hip drop instead.
+<</speech>>
+<br>
+<<speech "mc">>
+The body moved before I decided.
+<</speech>>
+<br>
+<<speech "aldric">>
+Aye. That is the integration I have been waiting for. When the training passes from the mind to the muscle. The prince would have met the Wyrm head-on and been constricted within thirty seconds. What thou art becoming killed it. That is not weakness wearing a new shape — it is a different kind of power learning its name.
 <</speech>>
 <br>
 <</if>>

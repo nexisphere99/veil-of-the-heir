@@ -2,7 +2,12 @@
 
 :: interact_with_torin
 <<nobr>>
-<<set _i to random(0, 20 + ($suitor_dates_completed >= 1 ? 1 : 0))>>
+/* Post-wyrm: campfire silence note (shown before random content) */
+<<if $torin_campfire_intimacy>>
+<em style="opacity: 0.7; font-size: 0.95em;">The silence between you is heavier than before. It carries the memory of a campfire, a bandage, a hand that rested one beat too long.</em><br><br>
+<</if>>
+<<set _i to random(0, 20 + ($suitor_dates_completed >= 1 ? 1 : 0) + ($thornback_wyrm_defeated ? 2 : 0))>>
+/* v0.0.20: i=22 and i=23 are wyrm hunt entries; i=21 is suitor dates entry */
 <<if _i == 0>>
 <<speech "torin">>
 You shouldn't walk alone at night, even within palace walls. Not all threats carry blades. Some wear silk and smiles.
@@ -310,6 +315,32 @@ I heard the dates went... well.
 <br>
 
 He doesn't look up from the harness he is mending. The leather creaks in his grip. He says nothing else, and the silence between us is a different shape than it used to be.
+<br>
+<<elseif _i == 22>>
+<<speech "torin">>
+I have seen a hundred fighters face things in the dark. Few of them go under instead of over.
+<</speech>>
+<br>
+<<speech "mc">>
+Is that your version of a compliment?
+<</speech>>
+<br>
+<<speech "torin">>
+It is my version of the truth. Take it as you will.
+<</speech>>
+<br>
+<<elseif _i == 23>>
+<<speech "torin">>
+When you were beneath it — beneath the Wyrm — I could not reach you. That is not a thing I am comfortable with.
+<</speech>>
+<br>
+<<speech "mc">>
+You were covering my approach. That was exactly where you needed to be.
+<</speech>>
+<br>
+<<speech "torin">>
+I know. That does not make it comfortable.
+<</speech>>
 <br>
 <</if>>
 <<if $currentArc["main_arc"] >= 7 && !$torin_sex_1>>

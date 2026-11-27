@@ -1,0 +1,72 @@
+
+
+:: thornback_wyrm_info [bestiary lore]
+<<nobr>>
+<h3 style="text-align: center;">Thornback Wyrm</h3>
+
+<<passage_img "north_forest/thornback_wyrm/thornback_wyrm.png">><</passage_img>>
+
+<div class="monster_information">
+<p><strong>Type:</strong> Apex Burrowing Predator</p>
+
+<p><strong>Region:</strong> North Forest, deep territory (Wyrm's Hollow)</p>
+
+<p><strong>Threat Level:</strong> Extreme</p>
+
+<p><strong>Description:</strong>
+A serpentine creature measuring between fifteen and twenty-five feet in length.
+The body is cylindrical, covered in overlapping thorn-scales — not true scales but living organic growths rooted in the creature's vascular system,
+each the length and approximate shape of a large dagger. The thorns are black when healthy, shifting to brown and curling inward upon the creature's death.
+They are capable of limited independent movement, orienting toward perceived threats.
+The head is blunt and eyeless, armored with a bone plate capable of withstanding direct strikes from conventional weapons.
+Sensory perception is achieved through twin heat-sensing pits located laterally on the skull.
+The mouth is a vertical slit lined with backward-curving teeth designed for gripping rather than chewing.
+</p>
+
+<p><strong>Behavior:</strong>
+Burrowing ambush predator. Nests beneath loose soil in forest depressions.
+Hunts by detecting vibration through the earth — footsteps, wagon wheels, hoofbeats.
+Surfaces rapidly and attacks with constriction, wrapping the body around prey and driving thorns inward.
+The thorns regenerate rapidly if severed — a cut thorn regrows to full length within minutes.
+Marks its territory with a chemical secretion detectable to heightened senses.
+</p>
+
+<p><strong>Weakness:</strong>
+The ventral surface (belly) lacks full thorn coverage. Gaps of two to three inches exist between thorn rows along the belly's centerline.
+The tissue in these gaps is unarmored and vulnerable to piercing weapons.
+The heart is located behind the fourth ventral gap, slightly left of center.
+The skull bone plate can be cracked by sustained heavy impacts.
+</p>
+
+<p><strong>Recommended Strategy:</strong>
+Small team, light equipment. Avoid large-force engagements — the Wyrm detects vibration and will choose advantageous ground.
+Provoke a strike, then exploit the gap between coils to access the ventral surface.
+Piercing weapons (rapiers, spears, narrow daggers) are effective. Slashing weapons are ineffective against the thorn-scales.
+The creature's head can be pinned by sufficient force applied to the skull, creating an opening for the killing stroke.
+A fighter with a low center of gravity and high agility is best suited to reach the ventral gap.
+</p>
+
+<p><strong>Alchemical Value:</strong>
+Thorns contain //sanguis draconae//, a stabilizing compound with applications in transformative magic.
+The ventral hide has medicinal properties when properly processed.
+Thorn extract may be used to stabilize and accelerate the integration of changed tissue.
+</p>
+
+<p><strong>Combat Level:</strong> Extreme</p>
+
+<p><strong>Status:</strong>
+<<if $thornback_wyrm_defeated>>
+<span style="color: #5c8a4a;"><strong>Defeated</strong> — Wyrm's Hollow cleared. Trade routes restored.</span>
+<<else>>
+<span style="color: #8a3a3a;"><strong>Active</strong> — North Forest trade routes compromised. Approach with extreme caution.</span>
+<</if>>
+</p>
+
+[[Return to the forest|north_forest]] |
+<<if !$thornback_wyrm_defeated && $currentArc["main_arc"] >= 21>>
+[[Answer the Council's Summons|wyrm_summons_1]]
+<<else>>
+[[Return to your chamber|mc_bed_chamber]]
+<</if>>
+</div>
+<</nobr>>
