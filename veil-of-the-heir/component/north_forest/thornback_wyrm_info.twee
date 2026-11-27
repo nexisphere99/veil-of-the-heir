@@ -15,7 +15,7 @@
 
 <p><strong>Description:</strong>
 A serpentine creature measuring between fifteen and twenty-five feet in length.
-The body is cylindrical, covered in overlapping thorn-scales — not true scales but living organic growths rooted in the creature's vascular system,
+The body is cylindrical, covered in overlapping thorn-scales - not true scales but living organic growths rooted in the creature's vascular system,
 each the length and approximate shape of a large dagger. The thorns are black when healthy, shifting to brown and curling inward upon the creature's death.
 They are capable of limited independent movement, orienting toward perceived threats.
 The head is blunt and eyeless, armored with a bone plate capable of withstanding direct strikes from conventional weapons.
@@ -25,9 +25,9 @@ The mouth is a vertical slit lined with backward-curving teeth designed for grip
 
 <p><strong>Behavior:</strong>
 Burrowing ambush predator. Nests beneath loose soil in forest depressions.
-Hunts by detecting vibration through the earth — footsteps, wagon wheels, hoofbeats.
+Hunts by detecting vibration through the earth - footsteps, wagon wheels, hoofbeats.
 Surfaces rapidly and attacks with constriction, wrapping the body around prey and driving thorns inward.
-The thorns regenerate rapidly if severed — a cut thorn regrows to full length within minutes.
+The thorns regenerate rapidly if severed - a cut thorn regrows to full length within minutes.
 Marks its territory with a chemical secretion detectable to heightened senses.
 </p>
 
@@ -39,7 +39,7 @@ The skull bone plate can be cracked by sustained heavy impacts.
 </p>
 
 <p><strong>Recommended Strategy:</strong>
-Small team, light equipment. Avoid large-force engagements — the Wyrm detects vibration and will choose advantageous ground.
+Small team, light equipment. Avoid large-force engagements - the Wyrm detects vibration and will choose advantageous ground.
 Provoke a strike, then exploit the gap between coils to access the ventral surface.
 Piercing weapons (rapiers, spears, narrow daggers) are effective. Slashing weapons are ineffective against the thorn-scales.
 The creature's head can be pinned by sufficient force applied to the skull, creating an opening for the killing stroke.
@@ -56,9 +56,9 @@ Thorn extract may be used to stabilize and accelerate the integration of changed
 
 <p><strong>Status:</strong>
 <<if $thornback_wyrm_defeated>>
-<span style="color: #5c8a4a;"><strong>Defeated</strong> — Wyrm's Hollow cleared. Trade routes restored.</span>
+<span style="color: #5c8a4a;"><strong>Defeated</strong> - Wyrm's Hollow cleared. Trade routes restored.</span>
 <<else>>
-<span style="color: #8a3a3a;"><strong>Active</strong> — North Forest trade routes compromised. Approach with extreme caution.</span>
+<span style="color: #8a3a3a;"><strong>Active</strong> - North Forest trade routes compromised. Approach with extreme caution.</span>
 <</if>>
 </p>
 
