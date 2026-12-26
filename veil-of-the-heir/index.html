@@ -104,7 +104,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<!-- UUID://27FA6D7B-4709-4B3D-9797-F5BF92C9430B// --><tw-storydata name="Veil of the Heir" startnode="1677" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="27FA6D7B-4709-4B3D-9797-F5BF92C9430B" zoom="0.6" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "character.css" */
+	<!-- UUID://27FA6D7B-4709-4B3D-9797-F5BF92C9430B// --><tw-storydata name="Veil of the Heir" startnode="1696" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="27FA6D7B-4709-4B3D-9797-F5BF92C9430B" zoom="0.6" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "character.css" */
 /* speech */
 .speech-box {
     display: flex;
@@ -10827,6 +10827,9 @@ Then it’s time to let yourself evolve into the self you must be. One syllable 
 &lt;&lt;if $currentArc[&quot;main_arc&quot;] == 6&gt;&gt;
 [[Attend the first session|serelyne_session_1]] |&lt;br&gt;&lt;br&gt;
 &lt;&lt;/if&gt;&gt;
+&lt;&lt;if $currentArc[&quot;main_arc&quot;] &gt;= 22 and $serelyne_path eq &quot;submissive&quot; and !$serelyne_session_2_complete&gt;&gt;
+[[Answer Serelyne&#39;s summons to the Veil Tower|serelyne_session_2_1]] |&lt;br&gt;&lt;br&gt;
+&lt;&lt;/if&gt;&gt;
 [[Leave Lady Serelyne Virellis|east_wing]] |&lt;br&gt;&lt;br&gt;
 [[Leave Castle East Wing|castle_map_front_select]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="37" name="serelyne_session_1" tags="" position="850,475" size="100,100">&lt;&lt;nobr&gt;&gt;
@@ -10854,6 +10857,7 @@ I stood silent. Breath held. The cloak still clasped at my throat. The firelight
 [[I choose surrender.|serelyne_session_1_1]]
 [[I choose to command.|serelyne_session_1.1_1]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="38" name="serelyne_session_1_1" tags="" position="975,475" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;set $serelyne_path to &quot;submissive&quot;&gt;&gt;
 I bowed my head. My voice was low.
 
 &lt;&lt;speech &quot;mc&quot;&gt;&gt;I choose to surrender. Not out of weakness… but because I want to be reshaped.&lt;&lt;/speech&gt;&gt;&lt;br&gt;
@@ -11157,6 +11161,7 @@ I was the one learning how to surrender.&lt;br&gt;&lt;br&gt;
 [[Leave Lady Serelyne Virellis|east_wing]] |&lt;br&gt;&lt;br&gt;
 [[Leave Castle East Wing|castle_map_front_select]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="55" name="serelyne_session_1.1_1" tags="" position="600,725" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;set $serelyne_path to &quot;dominant&quot;&gt;&gt;
 I hesitated not out of fear, but consideration. Her words curled around the room, tempting, teasing, threaded with a deeper implication. Her eyes watched me with the precision of a sculptor before the first strike of chisel.
 
 &lt;&lt;speech &quot;mc&quot;&gt;&gt;I want to command. Not obey.&lt;&lt;/speech&gt;&gt;&lt;br&gt;
@@ -18406,6 +18411,11 @@ Sometimes. Gods help us both if I start needing it.
 [[Leave Jeral&#39;s Chamber|bed_chamber_male]] |&lt;br&gt;&lt;br&gt;
 [[Leave Maid Room Corridor|castle_map_back_select]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="412" name="interact_with_torin" tags="" position="225,5225" size="100,100">&lt;&lt;nobr&gt;&gt;
+/* Post-session-2: Torin notices changed movement */
+&lt;&lt;if $serelyne_session_2_complete and !$torin_session2_reaction_seen&gt;&gt;
+Torin&#39;s eyes track me as I cross the corridor. His gaze follows the line of my stride, the way my hips lead the step now, the shoulders that sit lower and looser than they did yesterday. He says nothing. His jaw tightens. He looks away.&lt;br&gt;&lt;br&gt;
+&lt;&lt;set $torin_session2_reaction_seen to true&gt;&gt;
+&lt;&lt;/if&gt;&gt;
 /* Post-wyrm: campfire silence note (shown before random content) */
 &lt;&lt;if $torin_campfire_intimacy&gt;&gt;
 &lt;em style=&quot;opacity: 0.7; font-size: 0.95em;&quot;&gt;The silence between you is heavier than before. It carries the memory of a campfire, a bandage, a hand that rested one beat too long.&lt;/em&gt;&lt;br&gt;&lt;br&gt;
@@ -25895,6 +25905,13 @@ Refuse? I may be begrudged, not brainless. Your story&#39;s too good to miss. Ju
 [[Leave Goblin in the Right Tower|right_tower]] |&lt;br&gt;&lt;br&gt;
 [[Leave Right Tower|castle_map_back_select]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="668" name="interact_with_marda" tags="" position="975,8350" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;if $serelyne_session_2_complete and !$marda_session2_reaction_seen&gt;&gt;
+&lt;&lt;speech &quot;marda&quot;&gt;&gt;
+I hear Serelyne has begun your real education. How were the knees? Stone floors can be merciless. Though I suppose she gave you a cushion. She always does, at first.
+&lt;&lt;/speech&gt;&gt;
+&lt;br&gt;
+&lt;&lt;set $marda_session2_reaction_seen to true&gt;&gt;
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;set _i to random(0, 19)&gt;&gt;
 &lt;&lt;if _i == 0&gt;&gt;
     &lt;&lt;speech &quot;marda&quot;&gt;&gt;
@@ -38559,7 +38576,16 @@ Then let it be misunderstood. A true soul doesn&#39;t owe clarity to anyone but 
 /* v0.0.20 - Thornback Wyrm Hunt */
 &lt;&lt;set $thornback_wyrm_defeated to false&gt;&gt;
 &lt;&lt;set $torin_campfire_intimacy to false&gt;&gt;
-&lt;&lt;set $north_forest_cleared to 0&gt;&gt;</tw-passagedata><tw-passagedata pid="1462" name="dream_sequence" tags="" position="225,18350" size="100,100">&lt;&lt;=$currentArc[&quot;main_arc&quot;]&gt;&gt;
+&lt;&lt;set $north_forest_cleared to 0&gt;&gt;
+
+/* v0.0.21 - Serelyne Session 2 (Submissive Path) */
+&lt;&lt;set $submission to 0&gt;&gt;
+&lt;&lt;set $serelyne_path to &quot;none&quot;&gt;&gt;
+&lt;&lt;set $player_choice_curtsey to &quot;none&quot;&gt;&gt;
+&lt;&lt;set $serelyne_kneeling_choice to &quot;none&quot;&gt;&gt;
+&lt;&lt;set $serelyne_session_2_complete to false&gt;&gt;
+&lt;&lt;set $marda_session2_reaction_seen to false&gt;&gt;
+&lt;&lt;set $torin_session2_reaction_seen to false&gt;&gt;</tw-passagedata><tw-passagedata pid="1462" name="dream_sequence" tags="" position="225,18350" size="100,100">&lt;&lt;=$currentArc[&quot;main_arc&quot;]&gt;&gt;
 The world softened under me like warm breath, and when I opened my eyes, I was lying on moss. Not the cool, damp moss of the castle gardens I mean a deep emerald carpet, lush and fragrant, glowing under silver moonlight. It took me a moment to realize I wasn’t in my bed at all.
 
 Or in my own body.
@@ -47503,7 +47529,455 @@ Brennan nodded and set to work.
 
 The two scouts departed slowly, Sable leaning on Brennan&#39;s shoulder, their footsteps fading into the forest&#39;s permanent hush. I watched them until the trees swallowed them, then turned to find Torin already gathering firewood.
 
-[[Make camp|forest_camp_1]]</tw-passagedata><tw-passagedata pid="1677" name="startup" tags="" position="850,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+[[Make camp|forest_camp_1]]</tw-passagedata><tw-passagedata pid="1677" name="serelyne_session_2_1" tags="serelyne submissive v021" position="850,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+The handmaiden finds me in the library, bent over trade ledgers I have no real interest in reading. She curtsies low, holding a folded note sealed with Serelyne&#39;s personal sigil: a crescent moon bisected by a thorn.&lt;br&gt;&lt;br&gt;
+
+&quot;My liege,&quot; she says, eyes on the floor. &quot;The Lady Serelyne requests your presence. In the Veil Tower.&quot;&lt;br&gt;&lt;br&gt;
+
+Not the usual chamber. Not the sun-warmed parlor where she first sat me down and explained, with the patience of someone sharpening a blade, what the kingdom required of my body. The Veil Tower is her private domain. I have been there twice before, both times uninvited, both times made to feel like an intruder in a space that breathes her authority.&lt;br&gt;&lt;br&gt;
+
+I dismiss the handmaiden and sit with the note unopened for a long moment. My fingers trace the wax seal. The crescent moon. How fitting that she chose a symbol of change, of phases, of something that waxes full and then diminishes into nothing before returning again.&lt;br&gt;&lt;br&gt;
+
+I break the seal. The note contains a single line in her precise, angular script:&lt;br&gt;&lt;br&gt;
+
+&lt;em&gt;Come prepared to learn what you have been avoiding.&lt;/em&gt;&lt;br&gt;&lt;br&gt;
+
+My stomach tightens. I fold the note, tuck it into the breast pocket of my doublet, and rise from the desk. The chair scrapes stone. The sound is too loud in the quiet library, and I flinch at it. There was a time when I would not have flinched at anything.&lt;br&gt;&lt;br&gt;
+
+I make my way through the east corridor toward the Veil Tower&#39;s base stair. Every step reminds me of what I have been trying not to think about. The hips catch the edge of a narrow archway I used to pass through without thought. My chest aches with a dull, persistent tenderness that sharpens when I breathe too deeply, and I am breathing deeply now because the spiral stairs demand it. My hair, past the shoulders and still growing, catches on the rough stone as I round each turn. I pause to free it, pulling the strands away from the wall, and the gesture feels so foreign in my hands. Pulling hair from stone. A thing I never imagined doing. A thing that is becoming ordinary.&lt;br&gt;&lt;br&gt;
+
+By the time I reach the top, my breath comes hard and my calves burn. The body is lighter than it was. Narrower in the shoulders, wider through the pelvis, redistributed in ways that make climbing feel different. The old body would have taken these stairs two at a time without thought. This body negotiates them. Adapts. Finds new rhythms I did not ask for.&lt;br&gt;&lt;br&gt;
+
+The door at the top is open.&lt;br&gt;&lt;br&gt;
+
+[[Enter the chamber|serelyne_session_2_2]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1678" name="serelyne_session_2_2" tags="serelyne submissive v021" position="975,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+Serelyne&#39;s chamber at the crown of the Veil Tower is nothing like I expected.&lt;br&gt;&lt;br&gt;
+
+The space has been rearranged since my last visit. The desk and bookshelves have been pushed to the walls, leaving the center of the room open. A single high-backed chair sits facing the door, positioned so that whoever enters is immediately seen, immediately assessed. Before the chair, on the stone floor, lies a cushion. Deep burgundy velvet, trimmed with gold thread. It looks expensive. It looks deliberate.&lt;br&gt;&lt;br&gt;
+
+A tall mirror stands angled to the left of the doorway. I catch my own reflection before I can look away. The face that stares back is mine and not mine. Sharper cheekbones. Fuller lips. Eyes that seem larger in a face that has lost its hard angles. The doublet hangs differently now, pulling across the chest where it used to lie flat, loose in the shoulders where it used to strain.&lt;br&gt;&lt;br&gt;
+
+Candles, not torches. Dozens of them, clustered on every surface, their light warm and shifting. Softer than the braziers and sconces of the castle proper. More intimate. The air smells of rose oil layered over something deeper, something resinous and dark. Like incense burned in a temple. Like authority given physical form and set to smolder.&lt;br&gt;&lt;br&gt;
+
+Serelyne sits in the chair. She wears a gown of midnight blue, high-collared, long-sleeved, her silver hair pinned in an elaborate coil that exposes the full length of her neck. Her hands rest on the arms of the chair. Her posture is absolute. She does not lean. She does not shift. She occupies the chair the way a monarch occupies a throne: completely, without apology.&lt;br&gt;&lt;br&gt;
+
+Her eyes find mine the instant I appear in the doorway.&lt;br&gt;&lt;br&gt;
+
+&quot;Before you enter,&quot; she says, her voice carrying the particular quality it always does, that blend of silk over steel, &quot;curtsey.&quot;&lt;br&gt;&lt;br&gt;
+
+The word hangs between us like a blade suspended mid-swing.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_3]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1679" name="serelyne_session_2_3" tags="serelyne submissive v021" position="1100,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+I have never curtsied.&lt;br&gt;&lt;br&gt;
+
+The prince bowed. I have bowed ten thousand times. A bow is a sharp, contained motion. The spine stays rigid. The chin drops. The eyes lower but only briefly, because a bow from royalty is an acknowledgment, not a surrender. Even in the act of deference, the body maintains its architecture. Its authority. A bow says: I choose to honor you, but I remain what I am.&lt;br&gt;&lt;br&gt;
+
+Serelyne rises from her chair with a fluidity that makes the motion look effortless, though I know the control it requires. She stands before me, close enough that I can smell the rose oil on her skin, and she explains.&lt;br&gt;&lt;br&gt;
+
+&quot;A curtsey is not a bow performed lower,&quot; she says. &quot;It is a fundamentally different language spoken by the body. A bow maintains. A curtsey yields. One leg slides behind the other. The knees bend. The spine curves. The head dips. The body lowers itself, voluntarily, making itself smaller. Presenting vulnerability not as weakness but as offering.&quot;&lt;br&gt;&lt;br&gt;
+
+She steps back. Smooths her gown.&lt;br&gt;&lt;br&gt;
+
+&quot;Watch.&quot;&lt;br&gt;&lt;br&gt;
+
+Serelyne curtsies.&lt;br&gt;&lt;br&gt;
+
+I have seen courtiers curtsey. Ladies-in-waiting, visiting duchesses, servant girls greeting their betters. I thought I understood the motion. I did not. Serelyne&#39;s curtsey is something else entirely. Something devastating. Her right foot slides behind her left in a single liquid movement. Her knees bend in perfect synchrony, the gown pooling around her like dark water. Her spine curves, her head inclines, her hands gather the fabric at her sides with fingers that know exactly how much to lift, how much to hold, how much to release. The entire motion takes perhaps three seconds. In those three seconds, she communicates both absolute submission and absolute power, and I cannot determine how both things can live in the same gesture, but they do.&lt;br&gt;&lt;br&gt;
+
+She rises. Smooth as smoke drawn upward.&lt;br&gt;&lt;br&gt;
+
+&quot;The curtsey is not weakness,&quot; she says, and her eyes hold mine without blinking. &quot;It is the weapon of a woman who knows she can rise again.&quot;&lt;br&gt;&lt;br&gt;
+
+A pause. The candles flicker. My reflection watches from the angled mirror, and I refuse to look at it.&lt;br&gt;&lt;br&gt;
+
+&quot;Now,&quot; Serelyne says. &quot;Curtsey.&quot;&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_4]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1680" name="serelyne_session_2_4" tags="serelyne submissive v021" position="1225,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+My first attempt is a disaster.&lt;br&gt;&lt;br&gt;
+
+I know what the motion should look like. I watched her do it. The body should know, should follow the template. But twenty years of martial training have built walls inside my muscles, and every wall fights the new architecture. I slide my right foot back and my balance shifts wrong immediately. The hips that are widening week by week actually make the leg-behind-leg position easier than I anticipated, the pelvis tilting naturally into the offset stance, but the moment I begin to bend my knees, my spine locks rigid. Every hour of sword drill, every cavalry lesson, every morning of formation marching has hammered the same command into my vertebrae: stay straight. Hold the line. Do not yield.&lt;br&gt;&lt;br&gt;
+
+The curve will not come.&lt;br&gt;&lt;br&gt;
+
+I bend at the knees with a ramrod back, looking less like a curtseying queen and more like a soldier with a cramp trying to retrieve something from the floor.&lt;br&gt;&lt;br&gt;
+
+&quot;No,&quot; Serelyne says. Not unkindly. She moves behind me, and her hands settle on my shoulders. The touch is firm. Professional. Her palms press downward, steady and insistent, coaxing my shoulders to drop. &quot;Release the guard position. You are not about to receive a blow. You are about to give a gift.&quot;&lt;br&gt;&lt;br&gt;
+
+Her fingers find my chin and tilt it, adjusting the angle. Down, but not collapsed. Lowered, but deliberate. Her other hand moves to the small of my back, and there her palm presses gently into the curve that the body is slowly, impossibly developing. She guides the spine into an arc I have never made voluntarily. My back bends. My head lowers. My knees deepen.&lt;br&gt;&lt;br&gt;
+
+Every touch is professional. Every touch also lingers one moment past professional. Her fingers on my chin hold a beat too long. Her palm in the arch of my back presses with a warmth that seeps through the fabric. When she steps away, the places where she touched me feel cooler than the rest of my skin, as though her hands left outlines of absence.&lt;br&gt;&lt;br&gt;
+
+&quot;Again,&quot; she says.&lt;br&gt;&lt;br&gt;
+
+I try again. Better. The hips accept the position with an ease that unsettles me. The knees bend deeper. The spine begins to find the curve, though it stutters halfway, still fighting. My hair falls forward over my shoulders as my head dips, and for a disorienting moment I am curtained in my own hair, smelling the lavender soap Maera insists I use now, sealed inside a small dark space made of my own changing body.&lt;br&gt;&lt;br&gt;
+
+&quot;Again.&quot;&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_5]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1681" name="serelyne_session_2_5" tags="serelyne submissive v021" position="100,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+By the seventh attempt, the motion is recognizable. Not graceful. Not fluid. But recognizable as a curtsey rather than a controlled collapse. My body remembers the position from the last three tries, and each repetition carves the path a little deeper. The hips settle. The knees bend. The spine curves.&lt;br&gt;&lt;br&gt;
+
+Serelyne watches with an expression I cannot fully read. Satisfaction, perhaps. Patience, certainly. Something else underneath, something that moves behind her eyes like a fish beneath still water.&lt;br&gt;&lt;br&gt;
+
+&quot;Once more,&quot; she says. &quot;This time, hold the position at the bottom. Feel where the body rests when it yields.&quot;&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;link &quot;Practice until it flows&quot;&gt;&gt;
+	&lt;&lt;set $player_choice_curtsey to &quot;comply&quot;&gt;&gt;
+	&lt;&lt;set $submission += 1&gt;&gt;
+	&lt;&lt;goto &quot;serelyne_session_2_5_comply&quot;&gt;&gt;
+&lt;&lt;/link&gt;&gt;&lt;br&gt;&lt;br&gt;
+&lt;&lt;link &quot;Perform a deliberately poor curtsey&quot;&gt;&gt;
+	&lt;&lt;set $player_choice_curtsey to &quot;resist&quot;&gt;&gt;
+	&lt;&lt;set $defiance += 1&gt;&gt;
+	&lt;&lt;goto &quot;serelyne_session_2_5_resist&quot;&gt;&gt;
+&lt;&lt;/link&gt;&gt;&lt;br&gt;&lt;br&gt;
+&lt;&lt;link &quot;Notice the body responds with unexpected ease&quot;&gt;&gt;
+	&lt;&lt;set $player_choice_curtsey to &quot;secret_enjoy&quot;&gt;&gt;
+	&lt;&lt;set $submission += 1&gt;&gt;
+	&lt;&lt;set $confusion += 1&gt;&gt;
+	&lt;&lt;goto &quot;serelyne_session_2_5_enjoy&quot;&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1682" name="serelyne_session_2_5_comply" tags="serelyne submissive v021" position="225,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+I lower myself into the curtsey. The right foot slides back. The knees bend. The spine finds its curve, imperfect but closer now, closer to what Serelyne demonstrated, and I hold at the bottom. My eyes on the floor. My hair falling like a curtain around my face. My hands gathering fabric that I do not wear as a gown but that my fingers mime the gesture of holding regardless, because the body is learning the language even before it has the vocabulary.&lt;br&gt;&lt;br&gt;
+
+I hold. The position is uncomfortable in the way that all new positions are uncomfortable. The muscles in my thighs burn. My back aches where the curve pushes against twenty years of rigidity. But underneath the discomfort, something else. A settling. As though a weight I did not know I was carrying has shifted, redistributed, found a new center of balance that the old body never had.&lt;br&gt;&lt;br&gt;
+
+&quot;Good,&quot; Serelyne says. The word is quiet. Almost gentle. &quot;Rise.&quot;&lt;br&gt;&lt;br&gt;
+
+I rise. The rising is harder than the lowering. My legs shake slightly. But I stand, and I meet her eyes, and something has changed in the architecture of the room. Something small. Something I cannot yet name.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_6]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1683" name="serelyne_session_2_5_resist" tags="serelyne submissive v021" position="350,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+I lower myself into the curtsey. Halfway down, I stop. My spine refuses to complete the curve. My chin refuses to drop that final inch. I perform the curtsey, yes. I perform it badly. Deliberately. The knees bend but the back stays stiff. The head inclines but the eyes remain level, meeting Serelyne&#39;s gaze with something between defiance and desperation.&lt;br&gt;&lt;br&gt;
+
+This is my body. Whatever it is becoming, it is mine. I will learn its new mechanics because governance demands it. I will play the role because the kingdom requires it. But I will not make submission beautiful. I will not turn yielding into art. Not yet. Not until I choose it on terms that are mine and not hers.&lt;br&gt;&lt;br&gt;
+
+Serelyne watches the deliberate failure. Her expression does not change. No anger. No disappointment. Something more dangerous: understanding.&lt;br&gt;&lt;br&gt;
+
+&quot;You perform the shape without inhabiting the meaning,&quot; she says. &quot;It is a beginning. We shall find the meaning later, when you are ready to look for it.&quot;&lt;br&gt;&lt;br&gt;
+
+The words sting more than criticism would have.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_6]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1684" name="serelyne_session_2_5_enjoy" tags="serelyne submissive v021" position="475,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+I lower myself into the curtsey. The right foot slides back. The knees bend. The spine curves, and this time, something inside the curve opens. Something I was not expecting. The position is uncomfortable, yes, but underneath the aching muscles and the burning thighs, the body responds to the yielding with a rush of sensation that starts in the base of my spine and spreads upward like warm water poured slowly over cold skin.&lt;br&gt;&lt;br&gt;
+
+The hips settle into the offset position with an ease that frightens me. The wider pelvis, the softer tissue, the redistributed weight, all of it conspires to make this position feel less like a performance and more like a homecoming. As though the body has been waiting for permission to do this. As though it recognizes the curtsey the way a hand recognizes a glove.&lt;br&gt;&lt;br&gt;
+
+I hold at the bottom. My eyes on the floor. My hair curtaining my face. My breath coming slow and deep. Inside the curtain of my hair, hidden from Serelyne&#39;s gaze, my expression shifts. Surprise. Confusion. Something that might be the first tremor of recognition.&lt;br&gt;&lt;br&gt;
+
+Oh. The body likes this.&lt;br&gt;&lt;br&gt;
+
+&quot;Good,&quot; Serelyne says, and the word settles into my chest like a stone dropped into deep water, sending ripples outward through parts of me that have no business rippling. I rise, and I keep my face carefully neutral, and I do not let her see what just happened beneath the surface.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_6]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1685" name="serelyne_session_2_6" tags="serelyne submissive v021" position="600,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+Serelyne returns to her chair. She sits. Crosses her ankles. Folds her hands. The transition from instructor to sovereign happens in the space between one breath and the next.&lt;br&gt;&lt;br&gt;
+
+&quot;Your voice,&quot; she says.&lt;br&gt;&lt;br&gt;
+
+I know what she means. The voice has been the most disorienting change, more than the hips, more than the chest, more than the face in the mirror that I have stopped looking at before bed because the last time I did I could not sleep afterward. The voice cracks between registers like a boy in puberty, except this puberty runs in reverse. The baritone I have used for every command, every war cry, every toast at every feast, is fracturing. Underneath it, rising through the cracks, something lighter. An alto that does not yet know its own shape. A tone that wavers between the prince I was and the queen I am becoming.&lt;br&gt;&lt;br&gt;
+
+&quot;The Echofire reshapes everything,&quot; Serelyne says. &quot;Including the voice. You have been fighting it. Speaking in the lower register out of habit, forcing the old tone to hold when the new one strains to emerge. This is understandable. It is also exhausting, and everyone can hear the strain. Thalara tells me the reshaping of the throat will complete within two months. We will not wait.&quot;&lt;br&gt;&lt;br&gt;
+
+She leans forward slightly.&lt;br&gt;&lt;br&gt;
+
+&quot;I do not want you to force a feminine voice. I want you to find the voice that the body is growing toward and practice inhabiting it. We begin with resonance.&quot;&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_7]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1686" name="serelyne_session_2_7" tags="serelyne submissive v021" position="725,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+The exercises are strange. Intimate. Oddly vulnerable.&lt;br&gt;&lt;br&gt;
+
+Serelyne closes her eyes. She instructs me to speak. Phrases first, simple ones. &quot;The court convenes at dawn.&quot; &quot;The northern border holds.&quot; &quot;I require the council&#39;s counsel.&quot; I say each phrase at different pitches, working downward from the old baritone into the emerging alto, and Serelyne listens with her eyes shut, her head tilted slightly, judging resonance the way a musician judges the tuning of an instrument.&lt;br&gt;&lt;br&gt;
+
+&quot;Lower,&quot; she says. &quot;No, not lower in volume. Lower in placement. Speak from the chest, not the throat. The old voice lived in the throat. The new voice lives deeper. Find it.&quot;&lt;br&gt;&lt;br&gt;
+
+I try. The sensation is bizarre. I am searching inside my own body for a sound I did not put there, a register that the Echofire planted and my own flesh nurtured without my permission. My hand goes to my throat instinctively, feeling the vibration of each attempt, and the throat itself feels different under my fingers. Thinner. The cartilage is less prominent. The skin is softer.&lt;br&gt;&lt;br&gt;
+
+&quot;Again,&quot; Serelyne says. &quot;The passage from the speech of Queen Velara. Begin.&quot;&lt;br&gt;&lt;br&gt;
+
+She has given me a book of Valmorian queens&#39; speeches. I find the marked page and begin reading in the emerging register, the alto that sits uncertain between who I was and who I will be.&lt;br&gt;&lt;br&gt;
+
+&quot;Let no foreign crown presume to know the weight of ours. Let no sword raised in ambition find welcome in our soil. We are Valmoria. We do not yield. We endure, and in enduring, we prevail.&quot;&lt;br&gt;&lt;br&gt;
+
+The words come out shaky at first. The voice wavers. But by the third sentence, something catches. The resonance shifts. The placement drops from the throat into the chest, and suddenly the voice stops fighting me and starts flowing, like water finding a channel carved for it in stone. The alto fills the room. It is not the baritone. It will never be the baritone. But it carries something the baritone never had: a warmth, a depth of feeling, a texture that suggests the speaker has known softness as well as steel.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_8]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1687" name="serelyne_session_2_8" tags="serelyne submissive v021" position="850,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+Serelyne&#39;s eyes open.&lt;br&gt;&lt;br&gt;
+
+&quot;There,&quot; she says. The word is barely more than a breath. &quot;That is the voice of a queen.&quot;&lt;br&gt;&lt;br&gt;
+
+I hear myself on the air. The echo of the last phrase still lives in the stone walls of the tower room, bouncing softly between the candles and the velvet and the mirror I refuse to look at. The voice that returns to me is a stranger&#39;s voice. An alto, warm and clear, with an authority that does not shout but instead settles over a room the way a heavy cloak settles over shoulders. It commands not through volume but through certainty. Through the unshakable conviction that the words it speaks deserve to be heard.&lt;br&gt;&lt;br&gt;
+
+The voice sounds like a stranger.&lt;br&gt;&lt;br&gt;
+
+The voice sounds like home.&lt;br&gt;&lt;br&gt;
+
+Something inside me cracks open. Not breaking. The sensation is not destruction. It is more like the shell of a seed splitting so the green thing inside can reach toward light. The old voice was armor. This new voice is skin. Exposed. Vulnerable. Alive in a way that armor can never be.&lt;br&gt;&lt;br&gt;
+
+&quot;Now,&quot; Serelyne says. &quot;Whisper.&quot;&lt;br&gt;&lt;br&gt;
+
+I look at her.&lt;br&gt;&lt;br&gt;
+
+&quot;A queen&#39;s whisper is more powerful than a king&#39;s shout,&quot; she says. &quot;Any fool can fill a room with noise. Only the truly powerful can empty a room with silence and then fill it again with a single soft word. Whisper a command. Make me obey it.&quot;&lt;br&gt;&lt;br&gt;
+
+I swallow. The candlelight shifts. I lean toward her, though the distance between us does not close, and I whisper:&lt;br&gt;&lt;br&gt;
+
+&quot;Kneel.&quot;&lt;br&gt;&lt;br&gt;
+
+The word leaves me in the new voice, the alto, the register that the Echofire built inside me without my asking. It carries across the small distance between us on a breath of rose-scented air, and Serelyne does not kneel, but her eyelids flutter. A single involuntary response. The first crack I have ever seen in her composure.&lt;br&gt;&lt;br&gt;
+
+She recovers instantly. But we both know I saw it.&lt;br&gt;&lt;br&gt;
+
+&quot;Yes,&quot; she says. &quot;That voice will serve you well.&quot;&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_9]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1688" name="serelyne_session_2_9" tags="serelyne submissive v021" position="975,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+We move to what Serelyne calls &quot;the body&#39;s vocabulary.&quot;&lt;br&gt;&lt;br&gt;
+
+&quot;Men occupy space by expansion,&quot; she says, rising from her chair and demonstrating. She widens her stance, squares her shoulders, plants her feet wide apart and lets her arms claim territory on either side. The posture is instantly recognizable. I have stood this way my entire life. It says: I am here, and here is mine, and you will move around me.&lt;br&gt;&lt;br&gt;
+
+&quot;Queens occupy space by intention,&quot; she continues, and the transformation is immediate. Her stance narrows. Her feet come together. Her shoulders drop. The wide, claiming posture contracts into something more precise, and yet she does not become smaller. She becomes focused. A blade has less surface area than a shield, but no one would call a blade diminished.&lt;br&gt;&lt;br&gt;
+
+&quot;The difference is control,&quot; she says. &quot;The masculine default fills space without thought. The feminine chooses space deliberately. Small when listening. Expansive when commanding. Always choosing rather than defaulting.&quot;&lt;br&gt;&lt;br&gt;
+
+She gestures to a chair set against the wall.&lt;br&gt;&lt;br&gt;
+
+&quot;Sit.&quot;&lt;br&gt;&lt;br&gt;
+
+I sit the way I have always sat. Legs apart, one ankle on the opposite knee, shoulders against the chair back, arms claiming the rests. The posture of a prince at a war council. Comfortable. Commanding. Requiring significant real estate.&lt;br&gt;&lt;br&gt;
+
+&quot;Now sit as the queen.&quot;&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_10]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1689" name="serelyne_session_2_10" tags="serelyne submissive v021" position="1100,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+The corrections come one at a time, each one a small demolition.&lt;br&gt;&lt;br&gt;
+
+&quot;Knees together.&quot; My legs close. The sensation is foreign, almost claustrophobic after two decades of the spread-legged default. But the wider hips, those hips that I have cursed and ignored and tried to pretend away, make the position stable in a way my old pelvis would not have allowed. The bones are built for this. My bones. These bones that are mine now, whatever I think of them.&lt;br&gt;&lt;br&gt;
+
+&quot;Ankles crossed. Not hooked. Crossed. One over the other, the feet pointed slightly to the side.&quot; I cross my ankles. The position feels elegant and restrictive in equal measure. My feet, smaller now by half a size, tuck neatly beside the chair leg.&lt;br&gt;&lt;br&gt;
+
+&quot;Spine straight but not rigid. Find the difference.&quot; This takes longer. The military spine is a column. What Serelyne wants is an axis. The same verticality but with breath inside it, with the possibility of movement, with flex rather than steel. I find it eventually. The posture feels taller somehow, though it is in truth lower. As though the rigidity was compressing me and the flexibility allows extension.&lt;br&gt;&lt;br&gt;
+
+&quot;Hands in the lap. Fingers laced. Not gripping. Laced.&quot; My hands settle. The fingers intertwine. The position is surprisingly comfortable, the hands creating a small still point in the center of the body. A resting place.&lt;br&gt;&lt;br&gt;
+
+Serelyne studies me. I sit in her chair the way she has instructed, and I feel like a portrait being arranged. Every limb placed with intention. Every angle considered.&lt;br&gt;&lt;br&gt;
+
+&quot;Stand.&quot;&lt;br&gt;&lt;br&gt;
+
+I stand, and she teaches me standing. Weight on one hip, the other leg slightly forward, the foot at an angle that creates a line from ankle to shoulder. The wider pelvis makes this stance comfortable in a way I do not want to admit. The body settles into the asymmetry naturally, one hip higher than the other, the spine accommodating the offset with a subtle S-curve that feels nothing like the rigid pole of the military at-ease.&lt;br&gt;&lt;br&gt;
+
+&quot;Walk.&quot;&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_11]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1690" name="serelyne_session_2_11" tags="serelyne submissive v021" position="1225,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+Walking is the hardest thing she has asked of me today.&lt;br&gt;&lt;br&gt;
+
+The prince&#39;s walk was a march. Long stride. Heel strike. Shoulders square. The body moving through space like a siege engine: forward, relentless, occupying every inch of ground it crossed. I have walked that way since I could stand. It is the first physical language I ever learned, before speech, before swords, before anything.&lt;br&gt;&lt;br&gt;
+
+Serelyne wants something different. A shorter stride. The hips leading slightly, not swinging but guiding, the motion originating from the pelvis rather than the shoulders. The feet landing lighter, the heel-to-toe transition smoother, without the martial strike of boot on stone that announces a soldier&#39;s approach from three corridors away.&lt;br&gt;&lt;br&gt;
+
+I walk the length of the room. Too long. Too heavy. Too much the prince.&lt;br&gt;&lt;br&gt;
+
+Again. Shorter. The hips begin to cooperate, the wider bones creating a natural sway that I fight instinctively before remembering that fighting it is the wrong approach. Serelyne said to find, not to force. I stop fighting. The hips move. The stride shortens. The shoulders relax.&lt;br&gt;&lt;br&gt;
+
+Again. Better. The body finds a rhythm that belongs to neither the prince nor the queen but to something between them. Something transitional. Something that knows where it came from and can feel where it is going even if it has not arrived.&lt;br&gt;&lt;br&gt;
+
+Each new posture feels like a costume at first. The sitting, the standing, the walking. I am wearing my body the way I would wear unfamiliar armor, checking each joint, testing each range of motion, uncertain of the fit. But gradually, incrementally, the costume becomes something else. Not comfortable. Not yet. But discovered.&lt;br&gt;&lt;br&gt;
+
+The body that Thalara&#39;s potions are building is not being forced into these positions. It is arriving at them. The wider hips make the hip-weight stance comfortable. The narrower shoulders make the relaxed carriage natural. The voice falls into the alto register more easily each time. The curtsey found its depth because the pelvis was already shifting.&lt;br&gt;&lt;br&gt;
+
+I am not being reshaped by Serelyne. I am being introduced to a shape that was already forming. She is simply naming what the body already knows.&lt;br&gt;&lt;br&gt;
+
+This realization does not comfort me. It terrifies me.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_12]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1691" name="serelyne_session_2_12" tags="serelyne submissive v021" position="100,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+Serelyne stands.&lt;br&gt;&lt;br&gt;
+
+The motion is abrupt after the gentle, measured pace of the past hour. She rises from her chair in a single fluid movement and her eyes find mine with an intensity that pins me where I stand. The candlelight catches the silver of her hair, the deep blue of her gown, the absolute stillness of her face.&lt;br&gt;&lt;br&gt;
+
+She points to the cushion on the floor before her chair.&lt;br&gt;&lt;br&gt;
+
+&quot;Kneel.&quot;&lt;br&gt;&lt;br&gt;
+
+The word drops into the room like a stone into still water. Every ripple reaches every wall. The candles seem to dim, though none have guttered. The mirror at the edge of my vision catches my reflection, and I see my own face register what has been asked of me. What has been commanded of me.&lt;br&gt;&lt;br&gt;
+
+Everything that came before this moment was preparation. The curtsey. The voice. The sitting and standing and walking. All of it was prelude. This is the act itself.&lt;br&gt;&lt;br&gt;
+
+A royal heir, kneeling before a subject. The inversion of every hierarchy I have been raised to embody. Every line of authority, every chain of command, every lesson in the architecture of power that my father and mother poured into me since I was old enough to understand the word &quot;crown.&quot; All of it converges on this cushion. This burgundy velvet square on a cold stone floor. This space that is too small for a prince but precisely the right size for something else.&lt;br&gt;&lt;br&gt;
+
+The silence stretches. Serelyne does not repeat herself. She does not need to. The word hangs in the air, patient and implacable, and it will hang there until I answer it.&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;link &quot;Kneel&quot;&gt;&gt;
+	&lt;&lt;set $serelyne_kneeling_choice to &quot;comply&quot;&gt;&gt;
+	&lt;&lt;set $submission += 3&gt;&gt;
+	&lt;&lt;goto &quot;serelyne_session_2_13&quot;&gt;&gt;
+&lt;&lt;/link&gt;&gt;&lt;br&gt;&lt;br&gt;
+&lt;&lt;link &quot;Refuse&quot;&gt;&gt;
+	&lt;&lt;set $serelyne_kneeling_choice to &quot;resist&quot;&gt;&gt;
+	&lt;&lt;set $defiance += 3&gt;&gt;
+	&lt;&lt;goto &quot;serelyne_session_2_14&quot;&gt;&gt;
+&lt;&lt;/link&gt;&gt;&lt;br&gt;&lt;br&gt;
+&lt;&lt;link &quot;Kneel... and feel something unexpected&quot;&gt;&gt;
+	&lt;&lt;set $serelyne_kneeling_choice to &quot;secret_enjoy&quot;&gt;&gt;
+	&lt;&lt;set $submission += 2&gt;&gt;
+	&lt;&lt;set $confusion += 3&gt;&gt;
+	&lt;&lt;goto &quot;serelyne_session_2_15&quot;&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1692" name="serelyne_session_2_13" tags="serelyne submissive v021" position="225,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+I kneel.&lt;br&gt;&lt;br&gt;
+
+The decision is not a decision. It is a surrender to gravity, to the weight of the word still hanging in the air, to the downward pull that has been building inside me since I climbed the tower stairs and saw the cushion waiting. My knees bend. The floor rises. The cushion receives me.&lt;br&gt;&lt;br&gt;
+
+The velvet is soft. Expensive. The kind of fabric that costs more per yard than a guardsman earns in a month. It was placed here for me. Chosen for me. The color of deep wine, of old blood, of something that has fermented in the dark until it became precious.&lt;br&gt;&lt;br&gt;
+
+My knees press into the cushion. My spine curves, the curve Serelyne taught me in the curtsey, and this time it comes without resistance. My head lowers. My hair, long enough to fall forward like a curtain, slides from my shoulders and obscures my face. I am hidden behind my own transformation. Behind the hair that the Echofire grew without asking me if I wanted it.&lt;br&gt;&lt;br&gt;
+
+The position feels like dropping anchor.&lt;br&gt;&lt;br&gt;
+
+Serelyne&#39;s hand descends.&lt;br&gt;&lt;br&gt;
+
+I feel it before I see it. A presence above my bowed head, warm and deliberate, and then fingers threading into my hair. Not gripping. Threading. Sliding between strands with a care that makes my scalp prickle and my breath catch. She finds the crown of my head and cups it, her palm settling there with a weight that is both light and absolute.&lt;br&gt;&lt;br&gt;
+
+She tilts my head back. Gently. Firmly. My face lifts from behind the curtain of hair and my throat exposes itself, the vulnerable arch of my neck presented upward to her gaze. Her eyes look down into mine from above, and her expression contains authority and tenderness in equal measure, the two things braided together so tightly I cannot determine where one ends and the other begins.&lt;br&gt;&lt;br&gt;
+
+&quot;Good,&quot; she whispers.&lt;br&gt;&lt;br&gt;
+
+The word lands in my chest like a warm stone dropped into deep water. It sinks. Slowly. Sending heat outward in concentric rings that reach my fingertips, my toes, the small of my back, the tender places where the body has been changing most rapidly. My face flushes. My breath slows. A loosening of tension moves through me that is not entirely voluntary, muscles I did not know I was clenching releasing their grip one by one, as though the word itself was a key turned in a lock I did not know I was holding shut.&lt;br&gt;&lt;br&gt;
+
+Whatever submission is, the body recognizes it before the mind does. The body is already there. The mind is still climbing the tower stairs.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_16]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1693" name="serelyne_session_2_14" tags="serelyne submissive v021" position="350,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+I do not kneel.&lt;br&gt;&lt;br&gt;
+
+The word hangs in the air and I let it hang. My feet stay planted. My spine stays straight. The military posture she spent the last hour coaxing me away from returns like a wall slamming into place, and I stand behind it with every year of princely training stacked like stones at my back.&lt;br&gt;&lt;br&gt;
+
+&quot;I am the heir,&quot; I say. The voice that comes out is the baritone, forced back through the cracks in the register, rough and strained but loud. &quot;I kneel to no one.&quot;&lt;br&gt;&lt;br&gt;
+
+Serelyne&#39;s expression does not change. This is somehow worse than anger. Anger would mean I had reached her, disrupted her, forced a reaction that proved my defiance had weight. Her unchanging face tells me that she expected this. That my refusal is not an obstacle but a step she foresaw. Something she has already accounted for in whatever design she is building.&lt;br&gt;&lt;br&gt;
+
+&quot;Then you do not yet understand what a queen requires,&quot; she says. Her voice is level. Calm. The silk over steel, unruffled. &quot;We shall revisit this.&quot;&lt;br&gt;&lt;br&gt;
+
+She sits. Folds her hands. Looks toward the door.&lt;br&gt;&lt;br&gt;
+
+&quot;You are dismissed.&quot;&lt;br&gt;&lt;br&gt;
+
+The dismissal is worse than a punishment. A punishment would be an engagement, an acknowledgment that my resistance mattered enough to warrant consequence. The dismissal is an absence. A withdrawal of attention. I am being set aside the way one sets aside a tool that is not yet ready for use. Not discarded. Simply returned to the drawer.&lt;br&gt;&lt;br&gt;
+
+I leave. The tower stairs are easier going down. Gravity helps. But each step downward feels like a retreat, and I hate retreating more than I hate anything Serelyne has asked of me.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_16]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1694" name="serelyne_session_2_15" tags="serelyne submissive v021" position="475,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+I kneel.&lt;br&gt;&lt;br&gt;
+
+The decision happens in the body before the mind has finished deliberating. My knees bend. The floor rises. The cushion catches me, velvet soft and warm, and the burgundy fabric dimples around my knees as though it has been waiting to hold this exact weight, this exact shape.&lt;br&gt;&lt;br&gt;
+
+My head lowers. The hair falls. The curtain closes around my face, and in that small private space, hidden from Serelyne&#39;s gaze, something happens that I am not prepared for.&lt;br&gt;&lt;br&gt;
+
+The kneeling feels good.&lt;br&gt;&lt;br&gt;
+
+Not the submission itself. Not the act of lowering a royal body before a subject. What feels good is the surrender of the constant, exhausting, never-ending performance of strength. The knees pressing into soft velvet instead of bracing against hard stone. The head bowed instead of held high by sheer force of will. The spine curving into the arc that Serelyne taught me, the feminine curve, the yielding, and the muscles along my back releasing their grip with a relief so profound it borders on pleasure.&lt;br&gt;&lt;br&gt;
+
+For twenty years I have held myself upright. Rigid. Unbreaking. The posture of a prince is a siege wall. It does not bend because bending is weakness and weakness is death. I have maintained that wall through training, through court, through meals and meetings and the quiet hours between midnight and dawn when no one watches but the wall must hold regardless because if it comes down once it might not go back up.&lt;br&gt;&lt;br&gt;
+
+The wall comes down.&lt;br&gt;&lt;br&gt;
+
+It does not come down with a crash. It comes down like a held breath released. Like armor unbuckled at the end of a long campaign, each piece lifted away until the skin underneath can breathe for the first time in months. The kneeling is the unbuckling. The cushion is the ground where the armor rests.&lt;br&gt;&lt;br&gt;
+
+Serelyne&#39;s hand descends into my hair. Fingers threading through the lengthening strands, finding the crown of my head, settling there with a weight that is tender and possessive in equal measure. She tilts my head back. My face lifts. My throat opens. My eyes meet hers.&lt;br&gt;&lt;br&gt;
+
+&quot;Good,&quot; she whispers.&lt;br&gt;&lt;br&gt;
+
+The word detonates somewhere behind my sternum. Heat blooms outward, spreading through the chest, down the softening abdomen, into the widening hips. My lips part. A sound escapes me, something between a sigh and a gasp, too quiet for Serelyne to hear from above but loud enough to ring in my own ears like a bell struck in an empty cathedral.&lt;br&gt;&lt;br&gt;
+
+Oh.&lt;br&gt;&lt;br&gt;
+
+Oh no.&lt;br&gt;&lt;br&gt;
+
+Because wanting this complicates everything. The transformation can be endured if it is imposed. It can be survived if it is resisted. It can be navigated if it is approached with grim pragmatism, the prince making tactical concessions to the queen the kingdom requires. But if it is wanted? If the body kneeling on this cushion is not performing submission but feeling it? If the warmth spreading through me is not shame but its treacherous cousin, pleasure?&lt;br&gt;&lt;br&gt;
+
+Then I am not being transformed.&lt;br&gt;&lt;br&gt;
+
+I am arriving.&lt;br&gt;&lt;br&gt;
+
+I keep my face carefully neutral as Serelyne releases my hair. I rise. I meet her eyes. I give away nothing. But inside the cage of my ribs, the warm stone sinks deeper, and the water it displaces rises to fill spaces I did not know were empty.&lt;br&gt;&lt;br&gt;
+
+[[Move Forth|serelyne_session_2_16]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1695" name="serelyne_session_2_16" tags="serelyne submissive v021" position="600,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+My chambers feel too large after the focused intimacy of the Veil Tower. The ceilings too high. The light too harsh. I stand inside the doorway for a moment, one hand on the frame, feeling the width of my own hips against the wood and trying to remember when I stopped noticing how much space they take.&lt;br&gt;&lt;br&gt;
+
+Maera is waiting. She sits on the edge of my bed, mending a stocking by candlelight, her red hair falling over one shoulder. She looks up when I enter, and her eyes do what they always do: they scan me. Reading the set of my shoulders. The angle of my spine. The way my hair falls. She reads me the way a sailor reads the sky, looking for signs of the weather ahead.&lt;br&gt;&lt;br&gt;
+
+&quot;You have been with Serelyne,&quot; she says. Not a question.&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;if $serelyne_kneeling_choice eq &quot;comply&quot;&gt;&gt;
+&quot;I have.&quot; I move to the washstand. Pour water. Splash my face. The cold shock drives the rose oil scent from my nostrils and replaces it with clean mineral clarity. I dry my face with a cloth that comes away faintly stained with the kohl I did not realize was still smudged beneath my eyes from this morning&#39;s experiment.&lt;br&gt;&lt;br&gt;
+
+&quot;You are walking differently,&quot; Maera says. Her voice is careful. Measuring.&lt;br&gt;&lt;br&gt;
+
+&quot;She taught me to walk.&quot;&lt;br&gt;&lt;br&gt;
+
+&quot;No.&quot; Maera sets down her mending. &quot;She taught you something deeper than walking. I can see it in the way you are standing right now. The weight is on one hip. You were not doing that this morning.&quot;&lt;br&gt;&lt;br&gt;
+
+I look down at my own body. She is right. The weight rests on my left hip, the right leg slightly forward, the stance Serelyne taught me. I did not choose it. The body chose it. While I was climbing down the stairs and walking through the corridors and arriving at my own door, the body was already practicing. Already inhabiting.&lt;br&gt;&lt;br&gt;
+
+&quot;Be careful with her,&quot; Maera says quietly. &quot;Serelyne does not teach without purpose, and her purposes are not always yours.&quot;&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;elseif $serelyne_kneeling_choice eq &quot;resist&quot;&gt;&gt;
+&quot;I have.&quot; The words come out clipped. Hard. The baritone, forced and cracking. I cross the room in long strides, the martial walk, the prince&#39;s march, every lesson from the past hour shed like a snake shedding dead skin. I pour water and drink it rather than washing my face with it, swallowing the cold in gulps as though I can drown the memory of the cushion waiting on the floor.&lt;br&gt;&lt;br&gt;
+
+Maera watches me. She does not flinch. She has known me since we were children, and she has seen my tempers before.&lt;br&gt;&lt;br&gt;
+
+&quot;It did not go well,&quot; she says.&lt;br&gt;&lt;br&gt;
+
+&quot;She asked me to kneel.&quot;&lt;br&gt;&lt;br&gt;
+
+Silence. Maera&#39;s hands go still on the stocking she was mending. Her eyes find mine, and in them I see something that might be relief or might be fear.&lt;br&gt;&lt;br&gt;
+
+&quot;You refused.&quot;&lt;br&gt;&lt;br&gt;
+
+&quot;I am the heir.&quot;&lt;br&gt;&lt;br&gt;
+
+&quot;You are. You also have hips now that catch on doorframes and a voice that cannot decide what it wants to be, and refusing to learn what those things mean will not make them untrue.&quot; She picks up her needle. &quot;Be careful with her. Serelyne does not teach without purpose, and her purposes are not always yours.&quot;&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;elseif $serelyne_kneeling_choice eq &quot;secret_enjoy&quot;&gt;&gt;
+&quot;I have.&quot; I lean against the doorframe. The position is deliberate, chosen, an attempt to look casual when nothing inside me feels casual at all. The warm stone behind my sternum has not dissipated. It sits there, radiating heat, and I am terrified that Maera will see it in my face. That the pleasure, the traitorous, ruinous pleasure of the kneeling, is somehow visible. Written in the flush of my cheeks or the softness of my eyes.&lt;br&gt;&lt;br&gt;
+
+&quot;How was it?&quot; Maera asks.&lt;br&gt;&lt;br&gt;
+
+&quot;Educational.&quot;&lt;br&gt;&lt;br&gt;
+
+She snorts. &quot;Educational. When Serelyne is educational, the student usually needs wine afterward. Shall I pour?&quot;&lt;br&gt;&lt;br&gt;
+
+&quot;Please.&quot;&lt;br&gt;&lt;br&gt;
+
+She pours. I drink. The wine is Valmorian red, dry and sharp, and it cuts through the warmth behind my sternum without extinguishing it. The warmth is deeper than wine can reach.&lt;br&gt;&lt;br&gt;
+
+&quot;You are holding your body differently,&quot; Maera says. She has not taken her eyes off me. &quot;Softer. As though something inside unclenched.&quot;&lt;br&gt;&lt;br&gt;
+
+&quot;It was a long session.&quot;&lt;br&gt;&lt;br&gt;
+
+&quot;Mhm.&quot; She does not believe me. She does not need to. &quot;Be careful with her, Caelan. Serelyne does not teach without purpose, and her purposes are not always yours.&quot;&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;/if&gt;&gt;
+
+She returns to her mending. The needle flashes in candlelight. I stand in my own chambers, in my own body, in the space between who I was this morning and who I will be tomorrow, and I think about the cushion in the tower room.&lt;br&gt;&lt;br&gt;
+
+Burgundy velvet. Trimmed with gold.&lt;br&gt;&lt;br&gt;
+
+It will be there when I go back.&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;set $serelyne_session_2_complete to true&gt;&gt;
+&lt;&lt;set $currentArc[&quot;main_arc&quot;] = 23&gt;&gt;
+&lt;&lt;set $currentObjectives = &quot;Serelyne&#39;s second lesson is complete. The body is learning new languages.&quot;&gt;&gt;
+[[Return to your chamber|mc_bed_chamber]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1696" name="startup" tags="" position="725,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;!-- Fullscreen Intro Page for Kingdom of Velmoria --&gt;
 &lt;div id=&quot;velmoria-intro&quot; style=&quot;
   position: fixed;
@@ -47553,7 +48027,7 @@ The two scouts departed slowly, Sable leaning on Brennan&#39;s shoulder, their f
   &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1678" name="intro" tags="" position="975,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1697" name="intro" tags="" position="850,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;div id=&quot;velmoria-intro-2&quot;&gt;
 &lt;h1 class=&#39;topic-head&#39;&gt;👑 *Kingdom of Velmoria* 👑&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;Genre:&lt;/strong&gt; Medieval Fantasy · Interactive Story · Gender Transformation&lt;/p&gt;
@@ -47581,7 +48055,7 @@ The two scouts departed slowly, Sable leaning on Brennan&#39;s shoulder, their f
 
 &lt;button id=&quot;enter-relam&quot; style=&quot;margin-top: 25px; padding: 10px 20px; background-color: #a58b5c; color: white; border: none; border-radius: 8px;&quot;&gt;Enter the Realm&lt;/button&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1679" name="body_choice" tags="" position="1100,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1698" name="body_choice" tags="" position="975,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;h3 style=&quot;text-align: center;&quot;&gt;Choose your starting character&lt;/h3&gt;
 &lt;div class=&quot;item-grid&quot;&gt;
 	&lt;div class=&quot;item-card&quot; style=&quot;width: 90%; &quot;&gt;
@@ -47612,7 +48086,7 @@ The two scouts departed slowly, Sable leaning on Brennan&#39;s shoulder, their f
         [[Ultra Muscular|Ultra Muscular]]
     &lt;/div&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1680" name="Lean" tags="" position="1225,20975" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1699" name="Lean" tags="" position="1100,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set $user_stats.gender_Identity = 60&gt;&gt;
 &lt;&lt;set $user_stats.gender_appearance = 64.5&gt;&gt;
 &lt;&lt;set $user_stats.dominance_level = 60&gt;&gt;
@@ -47687,7 +48161,7 @@ In public mode only the muscular body type is available.
 &lt;br&gt;
 &lt;&lt;/if&gt;&gt;
 [[Back Choose Character|body_choice]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1681" name="Muscular" tags="" position="100,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1700" name="Muscular" tags="" position="1225,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set $user_stats.gender_Identity = 80&gt;&gt;
 &lt;&lt;set $user_stats.gender_appearance = 80&gt;&gt;
 &lt;&lt;set $user_stats.dominance_level = 80&gt;&gt;
@@ -47754,7 +48228,7 @@ In public mode only the muscular body type is available.
 &lt;&lt;set $curr_chest = 2&gt;&gt;
 [[Start Journey|notice]] |
 [[Back Choose Character|body_choice]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1682" name="Ultra Muscular" tags="" position="225,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1701" name="Ultra Muscular" tags="" position="100,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set $user_stats.gender_Identity = 100&gt;&gt;
 &lt;&lt;set $user_stats.gender_appearance = 94.9&gt;&gt;
 &lt;&lt;set $user_stats.dominance_level = 100&gt;&gt;
@@ -47830,7 +48304,7 @@ In public mode only the muscular body type is available.
 &lt;br&gt;
 &lt;&lt;/if&gt;&gt;
 [[Back Choose Character|body_choice]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1683" name="notice" tags="" position="350,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1702" name="notice" tags="" position="225,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set $currentObjectives = &quot;The Council Convenes&quot;&gt;&gt;
 &lt;&lt;set $locationName = &#39;Castle&#39;&gt;&gt;
 &lt;&lt;set $locationImage = setup.ImagePath + &#39;location/council_room.png&#39;&gt;&gt;
@@ -47865,7 +48339,7 @@ In public mode only the muscular body type is available.
 [[Contemplate Your Path|Contemplate_Your_Path]]
 [[Skip Intro|into_11]]
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1684" name="Contemplate_Your_Path" tags="" position="475,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1703" name="Contemplate_Your_Path" tags="" position="350,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;malrec&quot;&gt;&gt;
 Your Majesty, may I commend the clarity of your decree. The boy ahem, the Prince deserves to understand the weight of such a crossroads. Rare it is for a ruler to offer choice when the throne’s need is clear.
 &lt;&lt;/speech&gt;&gt;
@@ -47883,7 +48357,7 @@ Enough. This is not a debate of worth. My son was born of my womb, he carries th
 &lt;&lt;/speech&gt;&gt;
 &lt;br&gt;
 [[Move forth|into_1]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1685" name="into_1" tags="" position="600,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1704" name="into_1" tags="" position="475,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;mc&quot;&gt;&gt;
 ...May I speak, Mother?
 &lt;&lt;/speech&gt;&gt;
@@ -47901,7 +48375,7 @@ You speak well, my son. Or perhaps... my daughter in waiting. Know this, Your tr
 &lt;&lt;/speech&gt;&gt;
 &lt;br&gt;
 [[Move forth|into_2]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1686" name="into_2" tags="" position="725,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1705" name="into_2" tags="" position="600,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;veletia&quot;&gt;&gt;
 And what a divine peace it could be! Imagine, Caelan silk draped on strong shoulders, a crown resting on freshly curled hair, eyes like yours commanding hearts and thrones alike!
 &lt;&lt;/speech&gt;&gt;
@@ -47919,7 +48393,7 @@ And if I say no? If I take a wife and let her rule? Will you all stand by me the
 &lt;&lt;/speech&gt;&gt;
 &lt;br&gt;
 [[Move forth|into_3]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1687" name="into_3" tags="" position="850,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1706" name="into_3" tags="" position="725,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;alinora&quot;&gt;&gt;
 I will stand beside you. But not behind you. A queen leads. A consort supports. The throne demands its sovereign to be sovereign not through marriage, but through birth... and rebirth.
 &lt;&lt;/speech&gt;&gt;
@@ -47940,7 +48414,7 @@ Then ask yourself, my child. Do you want to be queen? To rule with the strength 
 &lt;br&gt;
 &lt;br&gt;
 [[No crown is worth losing myself. I will take a wife, not a new form|into_5]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1688" name="into_4" tags="" position="975,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1707" name="into_4" tags="" position="850,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;mc&quot;&gt;&gt;
 I have never feared duty. And though this path is strange, even frightening... if my body must change to match the crown, then let it be so. If being a princess means protecting our bloodline, our realm then I will embrace that role, fully and without shame.
 &lt;&lt;/speech&gt;&gt;
@@ -47974,14 +48448,14 @@ Caelan’s heart beat like a war drum. This was no coronation. It was a reforgin
 &lt;br&gt;
 [[Begin with the First Pillar: Mental Conversion|mental_conversion]]
 
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1689" name="into_5" tags="" position="1100,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1708" name="into_5" tags="" position="975,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;br&gt;
 &lt;br&gt;
 &lt;strong&gt;Dev Message - Not Implemented this path yet..&lt;/strong&gt;
 &lt;br&gt;
 &lt;br&gt;
 [[Go Back|into_3]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1690" name="mental_conversion" tags="" position="1225,21100" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1709" name="mental_conversion" tags="" position="1100,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set $currentObjectives = &quot;Listen to Mental Conversion&quot;&gt;&gt;
 &lt;div style=&quot;font-family: &#39;Papyrus&#39;, serif; potion_create_torso color: #8b5e3c; background-color: #f5f0dc; border: 2px solid #a58b5c; padding: 18px; border-radius: 10px; box-shadow: 3px 3px 8px rgba(0,0,0,0.2); max-width: 700px; margin: 20px auto;&quot;&gt;
 &lt;p&gt;&lt;strong&gt;Lady Serelyne Virellis&lt;/strong&gt; stepped forward, her expression unreadable.&lt;/p&gt;
@@ -48005,7 +48479,7 @@ You may struggle, But should you succeed, the court will not see a transformed m
 &lt;br&gt;
 [[Proceed to the Second Pillar: Physical Conversion|physical_conversion]]
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1691" name="physical_conversion" tags="" position="100,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1710" name="physical_conversion" tags="" position="1225,21350" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set $currentObjectives = &quot;Listen to Physical Conversion&quot;&gt;&gt;
 &lt;div style=&quot;font-family: &#39;Papyrus&#39;, serif; potion_create_torso color: #8b5e3c; background-color: #f5f0dc; border: 2px solid #a58b5c; padding: 18px; border-radius: 10px; box-shadow: 3px 3px 8px rgba(0,0,0,0.2); max-width: 700px; margin: 20px auto;&quot;&gt;
 &lt;p&gt;&lt;strong&gt;Archmage Thalara Moonveil&lt;/strong&gt; stood with staff in hand, her silver hair glowing faintly under the chandelier&#39;s light.&lt;/p&gt;
@@ -48029,7 +48503,7 @@ The body is clay in the hands of will and magic, But it is &lt;em&gt;you&lt;/em&
 &lt;br&gt;
 [[Proceed to the Third Pillar: Rule and Survival|rule_and_survival]]
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1692" name="rule_and_survival" tags="" position="225,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1711" name="rule_and_survival" tags="" position="100,21475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set $currentObjectives = &quot;Listen to Rule and Survival&quot;&gt;&gt;
 &lt;div style=&quot;font-family: &#39;Papyrus&#39;, serif; potion_create_torso color: #8b5e3c; background-color: #f5f0dc; border: 2px solid #a58b5c; padding: 18px; border-radius: 10px; box-shadow: 3px 3px 8px rgba(0,0,0,0.2); max-width: 700px; margin: 20px auto;&quot;&gt;
 &lt;p&gt;&lt;strong&gt;Queen Alinora&lt;/strong&gt; herself rose now, her voice strong with pride.&lt;/p&gt;
@@ -48060,7 +48534,7 @@ You must earn the kingdom’s love and fear, Caelan,&quot; the Queen declared. &
 [[Move forth|into_6]]
 &lt;/div&gt;
 
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1693" name="into_6" tags="" position="350,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1712" name="into_6" tags="" position="225,21475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;mc&quot;&gt;&gt;
 Then I accept the Rite of Three Pillars. I will reshape myself, body and soul, for the sake of Velmoria. 
 I only ask to understand what lies ahead, from those who will guide me.
@@ -48080,7 +48554,7 @@ To lead Velmoria, you must &lt;strong&gt;think&lt;/strong&gt; as she does. Not m
 You speak of thoughts and instincts... but how does one change those?
 &lt;&lt;/speech&gt;&gt; &lt;br&gt;
 [[Move forth|into_7]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1694" name="into_7" tags="" position="475,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1713" name="into_7" tags="" position="350,21475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;serelyne&quot;&gt;&gt;
 Through observation. Discipline. Trial and test. You will spend days in court, mimicking our customs. 
 You will learn to speak softly, but with power. To smile in silence and command a room. 
@@ -48102,7 +48576,7 @@ But make no mistake this is not a costume. It is rebirth.
 Will it hurt? Will I lose who I am?
 &lt;&lt;/speech&gt;&gt; &lt;br&gt;
 [[Move forth|into_8]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1695" name="into_8" tags="" position="600,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1714" name="into_8" tags="" position="475,21475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;thalara&quot;&gt;&gt;
 Pain, yes... in moments. But more than pain, there is uncertainty. 
 Your form will shift slowly organs altered, voice softened, curves blooming where none were before. 
@@ -48124,7 +48598,7 @@ You’ll fall off a horse, bruise, sweat, bleed... until you ride like fire and 
 Even after I become... physically different?
 &lt;&lt;/speech&gt;&gt; &lt;br&gt;
 [[Move forth|into_9]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1696" name="into_9" tags="" position="725,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1715" name="into_9" tags="" position="600,21475" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;speech &quot;aldric&quot;&gt;&gt;
 Especially then. The sword don’t care what’s between your legs. 
 Neither do enemies. 
@@ -48146,7 +48620,7 @@ You can’t. You will be shaped by them. And one day, you may wake up wondering 
 But such is rule an artful performance of truth and deceit. I will teach you both.
 &lt;&lt;/speech&gt;&gt; &lt;br&gt;
 [[Move forth|into_10]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1697" name="into_10" tags="" position="850,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1716" name="into_10" tags="" position="725,21475" size="100,100">&lt;&lt;nobr&gt;&gt;
 Then, in a sudden flourish of silk and laughter, &lt;strong&gt;Mistress Veletia Roswyn&lt;/strong&gt; swept into the center like a flame in human form. &lt;br&gt;
 &lt;&lt;speech &quot;veletia&quot;&gt;&gt;
 And I, darling, shall make you &lt;strong&gt;divine&lt;/strong&gt;. 
@@ -48162,7 +48636,7 @@ It is armor. It is spellwork.
 And you, my dear Caelan, will become the most enchanting vision this kingdom has ever dared to imagine.
 &lt;&lt;/speech&gt;&gt; &lt;br&gt;
 [[Move forth|into_11]]
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1698" name="into_11" tags="" position="975,21225" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="1717" name="into_11" tags="" position="850,21475" size="100,100">&lt;&lt;nobr&gt;&gt;
 As the final words settled into the warm silence of the chamber, the great bell of the royal tower tolled twice, signaling the descent of evening. &lt;br&gt;&lt;br&gt;
 Queen Alinora stood once more, her face unreadable. &lt;br&gt;
 &lt;&lt;speech &quot;alinora&quot;&gt;&gt;
