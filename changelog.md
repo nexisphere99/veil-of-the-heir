@@ -2,6 +2,70 @@
 
 ---
 
+## v0.0.21 - Submissive Path: Serelyne Session 2
+
+### How to Access
+Complete the Thornback Wyrm hunt from v0.0.20 (requires arc 22), then visit Lady Serelyne in the East Wing. The session link appears only for players who chose the submissive path in Serelyne's first session.
+
+---
+
+### What's New
+
+**The Veil Tower Lesson**
+
+- Serelyne summons Caelan to the Veil Tower via handmaiden-delivered note sealed with her personal sigil (crescent moon bisected by a thorn). The tower climb is narrated through the changing body - hair catching on stone walls, hips brushing archways, breath coming harder in a lighter frame.
+- The tower chamber has been rearranged: a single high-backed chair facing the door, a burgundy velvet cushion on the floor before it, a tall angled mirror, and dozens of candles replacing the usual torches. Rose oil and resin incense fill the air.
+
+**The Curtsey**
+
+- Serelyne commands Caelan to curtsey before entering. First-ever attempt at the gesture after a lifetime of bowing.
+- Serelyne demonstrates: "The curtsey is not weakness. It is the weapon of a woman who knows she can rise again."
+- Physical training sequence: Serelyne corrects posture hands-on - shoulders, chin, small of the back. Each touch lingers one moment past professional. Seven attempts to learn the motion.
+- **Player Choice (Curtsey):** Comply (practice until it flows), Resist (deliberately poor curtsey), or Secret Enjoy (body responds with unexpected ease). Tracks `$submission`, `$defiance`, and `$confusion`.
+
+**Voice Training**
+
+- Serelyne addresses the voice cracking between registers - the old baritone fracturing, an alto emerging underneath.
+- Resonance exercises: speaking phrases at different pitches, finding chest placement instead of throat. Reading Queen Velara's speech aloud in the new register.
+- The breakthrough moment: the alto fills the room with warmth and authority the baritone never had. "The voice sounds like a stranger. The voice sounds like home."
+- The whisper exercise: Caelan whispers "Kneel" and Serelyne's eyelids flutter - the first crack in her composure.
+
+**Body Vocabulary**
+
+- Feminine occupation of space: "Men occupy space by expansion. Queens occupy space by intention." A blade vs. a shield.
+- Sitting corrections: knees together, ankles crossed, spine flexible not rigid, hands laced in lap. The wider hips make each position stable in ways the old body could not.
+- Standing: weight on one hip, asymmetric S-curve. Walking: shorter stride, hips leading, feet landing lighter.
+- The realization: "I am not being reshaped by Serelyne. I am being introduced to a shape that was already forming."
+
+**The Kneeling**
+
+- Serelyne commands Caelan to kneel on the burgundy cushion. The climax of the session - everything before was preparation.
+- **Player Choice (Kneeling):** Kneel (full submission, Serelyne threads fingers through hair and whispers "Good"), Refuse ("I am the heir. I kneel to no one." - dismissed from the tower), or Kneel and Feel Something Unexpected (the wall of twenty years of rigid posture comes down like armor unbuckled - pleasure that complicates everything).
+- Tracks `$submission` (+3 comply, +2 secret enjoy), `$defiance` (+3 resist), `$confusion` (+3 secret enjoy).
+
+**The Aftermath**
+
+- Return to chambers. Maera reads the changed body language. Three variant scenes based on kneeling choice:
+  - Comply: walking differently, weight unconsciously on one hip
+  - Resist: forced march back, drinking water to drown the memory
+  - Secret Enjoy: leaning against the doorframe, terrified the pleasure shows
+- Maera's warning (all paths): "Be careful with her. Serelyne does not teach without purpose, and her purposes are not always yours."
+- Final thought: the burgundy cushion will be there when Caelan goes back.
+
+**New Variables**
+
+- `$submission` - cumulative submission responses tracker
+- `$player_choice_curtsey` - curtsey branch taken (comply/resist/secret_enjoy)
+- `$serelyne_kneeling_choice` - kneeling branch taken (comply/resist/secret_enjoy)
+- `$serelyne_path` - tracks submissive vs dominant path from session 1
+
+**NPC Reactions**
+
+- Marda gains a one-time post-session reaction: "I hear Serelyne has begun your real education. How were the knees? Stone floors can be merciless. Though I suppose she gave you a cushion. She always does, at first."
+- Torin gains a passive observation (no dialogue): notices the changed stride, the hip-led gait, the lower shoulders. Says nothing. Jaw tightens. Looks away.
+
+---
+
 ## v0.0.20 - Monster Hunting: Thornback Wyrm + Forest Camp
 
 ### How to Access

@@ -2,6 +2,11 @@
 
 :: interact_with_torin
 <<nobr>>
+/* Post-session-2: Torin notices changed movement */
+<<if $serelyne_session_2_complete and !$torin_session2_reaction_seen>>
+Torin's eyes track me as I cross the corridor. His gaze follows the line of my stride, the way my hips lead the step now, the shoulders that sit lower and looser than they did yesterday. He says nothing. His jaw tightens. He looks away.<br><br>
+<<set $torin_session2_reaction_seen to true>>
+<</if>>
 /* Post-wyrm: campfire silence note (shown before random content) */
 <<if $torin_campfire_intimacy>>
 <em style="opacity: 0.7; font-size: 0.95em;">The silence between you is heavier than before. It carries the memory of a campfire, a bandage, a hand that rested one beat too long.</em><br><br>

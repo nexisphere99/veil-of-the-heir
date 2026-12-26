@@ -4,6 +4,13 @@
 
 :: interact_with_marda
 <<nobr>>
+<<if $serelyne_session_2_complete and !$marda_session2_reaction_seen>>
+<<speech "marda">>
+I hear Serelyne has begun your real education. How were the knees? Stone floors can be merciless. Though I suppose she gave you a cushion. She always does, at first.
+<</speech>>
+<br>
+<<set $marda_session2_reaction_seen to true>>
+<</if>>
 <<set _i to random(0, 19)>>
 <<if _i == 0>>
     <<speech "marda">>

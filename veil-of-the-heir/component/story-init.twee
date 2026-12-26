@@ -128,3 +128,12 @@
 <<set $thornback_wyrm_defeated to false>>
 <<set $torin_campfire_intimacy to false>>
 <<set $north_forest_cleared to 0>>
+
+/* v0.0.21 - Serelyne Session 2 (Submissive Path) */
+<<set $submission to 0>>
+<<set $serelyne_path to "none">>
+<<set $player_choice_curtsey to "none">>
+<<set $serelyne_kneeling_choice to "none">>
+<<set $serelyne_session_2_complete to false>>
+<<set $marda_session2_reaction_seen to false>>
+<<set $torin_session2_reaction_seen to false>>

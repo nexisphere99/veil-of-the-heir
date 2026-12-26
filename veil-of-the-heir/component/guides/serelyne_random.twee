@@ -310,6 +310,9 @@ Then it’s time to let yourself evolve into the self you must be. One syllable 
 <<if $currentArc["main_arc"] == 6>>
 [[Attend the first session|serelyne_session_1]] |<br><br>
 <</if>>
+<<if $currentArc["main_arc"] >= 22 and $serelyne_path eq "submissive" and !$serelyne_session_2_complete>>
+[[Answer Serelyne's summons to the Veil Tower|serelyne_session_2_1]] |<br><br>
+<</if>>
 [[Leave Lady Serelyne Virellis|east_wing]] |<br><br>
 [[Leave Castle East Wing|castle_map_front_select]]
 <</nobr>>
@@ -345,6 +348,7 @@ I stood silent. Breath held. The cloak still clasped at my throat. The firelight
 
 :: serelyne_session_1_1
 <<nobr>>
+<<set $serelyne_path to "submissive">>
 I bowed my head. My voice was low.
 
 <<speech "mc">>I choose to surrender. Not out of weakness… but because I want to be reshaped.<</speech>><br>
@@ -703,6 +707,7 @@ I was the one learning how to surrender.<br><br>
 
 :: serelyne_session_1.1_1
 <<nobr>>
+<<set $serelyne_path to "dominant">>
 I hesitated not out of fear, but consideration. Her words curled around the room, tempting, teasing, threaded with a deeper implication. Her eyes watched me with the precision of a sculptor before the first strike of chisel.
 
 <<speech "mc">>I want to command. Not obey.<</speech>><br>
